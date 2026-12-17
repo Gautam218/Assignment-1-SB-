@@ -70,23 +70,29 @@ public interface DeveloperRepository extends JpaRepository<Developer, Long> {
      *   - Filters where skill name matches (case insensitive)
      */
     @Query("SELECT DISTINCT d FROM Developer d JOIN d.skills s" +
-            " WHERE LOWER(s) = LOWER(:skillName)")
-    List<Developer> findDevelopersBySkill(@Param("skillName") String skill);
+            " WHERE LOWER(s.name) = LOWER(:skillName)")
+    List<Developer> findDevelopersBySkill(@Param("skillName") String skillName);
 
     /**
      * Derived Query : SELECT * FROM developers WHERE email = ? OR phone_number = ?
-     * @param phoneNumber
-     * @param email
-     * @return
      */
-
     Optional<Developer> findByEmailOrPhoneNumber(String email, String phoneNumber);
 
-    @Query(value = "SELECT COUNT FROM developers WHERE " +
-            "email = :email OR phone_number = :phoneNumber", nativeQuery = true)
-    public boolean existsByEmailOrPhoneNumber(@Param("email") String email, @Param("phoneNumber") String phoneNumber);
+    boolean existsByEmailOrPhoneNumber(String email, String phoneNumber);
 
-    public boolean existsByEmail(String email);
+    boolean existsByEmail(String email);
 
-    public boolean existsByPhoneNumber(String phoneNumber);
+    boolean existsByPhoneNumber(String phoneNumber);
+
+    boolean existsByEmailAndDeveloperIdNot(String email, Long developerId);
+
+    boolean existsByPhoneNumberAndDeveloperIdNot(String phoneNumber, Long developerId);
+
+    boolean existsByGithubInURL(String githubInURL);
+
+    boolean existsByGithubInURLAndDeveloperIdNot(String githubInURL, Long developerId);
+
+    boolean existsByLinkedInURL(String linkedInURL);
+
+    boolean existsByLinkedInURLAndDeveloperIdNot(String linkedInURL, Long developerId);
 }

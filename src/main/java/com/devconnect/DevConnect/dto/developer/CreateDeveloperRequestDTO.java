@@ -1,6 +1,9 @@
 package com.devconnect.DevConnect.dto.developer;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.constraints.*;
+
+import java.util.List;
 
 public class CreateDeveloperRequestDTO {
 
@@ -14,14 +17,17 @@ public class CreateDeveloperRequestDTO {
 
     @NotBlank(message = "Phone Number is required and must not be blank")
     @Pattern(
-            regexp = "",
-            message = ""
+            regexp = "^[+]?[0-9\\-\\s]{7,20}$",
+            message = "Phone number must be 7 to 20 characters and contain only digits, spaces, hyphens, or a leading +"
     )
     private String phoneNumber;
 
     @Size(max = 2000, message = "Bio must not exceed 2000 characters")
-    @NotBlank
+    @NotBlank(message = "Bio is required and must not be blank")
     private String bio;
+
+    @Size(max = 100, message = "City must not exceed 100 characters")
+    private String city;
 
     @NotNull(message = "Years of experience is required")
     @Min(value = 0, message = "Years of experience cannot be negative")
@@ -29,19 +35,20 @@ public class CreateDeveloperRequestDTO {
     private Double yearsOfExperience;
 
     /**
-     * GitHub username must start with a letter or digit and may contain hyphens,
-     * but cannot start or end with a hyphen. Maximum 39 characters per GitHub rules.
-     * This field is optional.
+     * GitHub username or profile URL. This field is optional.
      */
+    @JsonAlias("githubUrl")
     @Pattern(
-            regexp = "^[a-zA-Z0-9]([a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$",
-            message = "GitHub username must be 1–39 characters and may only contain " +
-                    "alphanumeric characters or single hyphens, and cannot begin or end with a hyphen"
+            regexp = "^(https?://(www\\.)?github\\.com/)?[a-zA-Z0-9]([a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?/?$",
+            message = "GitHub handle/URL must be a valid GitHub username or profile URL"
     )
     private String gitHubUrl;
 
+    @JsonAlias("linkedinUrl")
     @Size(max = 255, message = "LinkedIn URL must not exceed 255 characters")
     private String linkedInUrl;
+
+    private List<@NotBlank(message = "Skill name must not be blank") String> skills;
 
     // -------------------------------------------------------------------------
     // Constructors
@@ -123,5 +130,21 @@ public class CreateDeveloperRequestDTO {
 
     public void setLinkedInUrl(String linkedInUrl) {
         this.linkedInUrl = linkedInUrl;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public List<String> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(List<String> skills) {
+        this.skills = skills;
     }
 }
