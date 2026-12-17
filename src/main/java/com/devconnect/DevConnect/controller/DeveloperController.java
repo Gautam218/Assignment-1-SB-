@@ -42,10 +42,6 @@ public class DeveloperController {
     public ResponseEntity<DeveloperResponseDTO> getDeveloperByID(@PathVariable Long id) {
         DeveloperResponseDTO responseDTO = developerService.getDeveloperByID(id);
 
-        if(responseDTO == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
         return ResponseEntity.ok(responseDTO);
 
     }
@@ -70,12 +66,6 @@ public class DeveloperController {
     public ResponseEntity<DeveloperResponseDTO> addDeveloper(@Valid @RequestBody CreateDeveloperRequestDTO request) {
 
         DeveloperResponseDTO responseDTO = developerService.addDeveloper(request);
-
-        if(responseDTO == null)
-        {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
-
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
 
     }
